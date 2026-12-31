@@ -17,7 +17,8 @@
                 <p></p>
             </subsection>
             <subsection name="Usage">
-                <p></p>
+                <p>Quand une réponse de formulaire est supprimée, seule ou avec son formulaire, ses affectations à des utilisateurs le sont aussi, juste après la suppression. Si le serveur s'arrête entre les deux, l'affectation reste, et une affectation active empêche de supprimer l'utilisateur : la requête suivante la retire.</p>
+                <pre>DELETE FROM userassignment_resource_user WHERE resource_type = 'FORMS_FORM_RESPONSE' AND NOT EXISTS ( SELECT 1 FROM forms_response r WHERE r.id_response = userassignment_resource_user.id_resource );</pre>
             </subsection>
         </section>
     </body>
